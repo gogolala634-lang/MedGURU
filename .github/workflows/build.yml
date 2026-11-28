@@ -31,6 +31,16 @@ jobs:
         run: |
           mkdir source
           unzip -q MedGURU_GitHub_APK_Builder.zip -d source
+          
+
+      - name: Exclude duplicate IntelliJ annotations
+        run: |
+          cat >> source/app/build.gradle.kts <<'EOF'
+
+          configurations.configureEach {
+              exclude(group = "com.intellij", module = "annotations")
+          }
+          EOF
 
       - name: Build debug APK
         run: |
